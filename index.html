@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Not Every Generated Point Belongs: Density-Guided Fusion for Point Cloud Completion</title>
+  <meta name="description" content="Interactive point cloud comparisons on Redwood and synthetic objects. Two Gaussian mixture models and agreement across generated shapes guide which points to add to a scan.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/clouds.js"></script>
+  <script defer src="assets/metrics.js"></script>
+  <script defer src="assets/render.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 2v6h5M9 12h6M9 16h5"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10m6-10v10"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6-1a8.4 8.4 0 1 1 .6 7.5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 24"><path d="M2 12h27m-8-8 8 8-8 8"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M6 8c-2.5.85-4 2.3-4 4 0 2.55 4.5 4.5 10 4.5s10-1.95 10-4.5c0-1.7-1.5-3.15-4-4M9 13.5l3 3-3 3"/><path d="M12 4v7" stroke-dasharray="1 3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <nav class="wrap" aria-label="Project">
+    <a class="brand" href="#top"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Density-Guided Fusion</span></a>
+    <div class="links">
+      <a href="#abstract">Abstract</a>
+      <a href="#method-figure">Method figure</a>
+      <a href="#comparisons">Point clouds</a>
+      <a href="#results">Results</a>
+      <a href="#code">Code</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <h1 id="title">Not Every Generated Point Belongs:<span>Density-Guided Fusion for Point Cloud Completion</span></h1>
+    <p class="authors">Anonymous Authors</p>
+    <div class="resources">
+      <a href="assets/paper.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#paper"/></svg>Paper <span class="filetype">PDF</span></a>
+      <a href="assets/metrics.csv" download="point-cloud-metrics.csv"><svg class="icon"><use href="#data"/></svg>Scene-level metrics <span class="filetype">CSV</span></a>
+    </div>
+    <noscript>Enable JavaScript to view the interactive comparisons. The paper and scene-level metrics are available offline.</noscript>
+  </section>
+  <section class="text-section band" id="abstract" aria-labelledby="abstract-title">
+    <div class="copy">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>A generated shape can fill a hole in a scan and leave a second surface over an observed region. We decide which points to add by comparing two Gaussian mixture models (GMMs), one fitted to the scan and one to three aligned predictions, at points on a fourth prediction. An adaptive mask protects sparse measurements, and disagreement among the three predictions discounts their pooled density. We rotate the candidate role across all four predictions and use the selected points to guide surface reconstruction.</p>
+      <p>Across eight Redwood scans and ten synthetic objects, our method yields the lowest scan-to-output Chamfer (UCD) and Hausdorff (UHD) distances among five methods on all 18 objects. At equal addition counts, the dual-GMM test improves scan consistency over random draws.</p>
+    </div>
+  </section>
+  <section class="block method-overview" id="method-figure" aria-labelledby="method-figure-title">
+    <div class="wrap">
+      <h2 id="method-figure-title">Method overview</h2>
+      <figure class="method-figure">
+        <a href="assets/figure-1.png" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution">
+          <img src="assets/figure-1.png" alt="Figure 1. Overall pipeline and consensus-guided point selection mechanism, including dual-GMM modeling, adaptive observation masking, cross-hypothesis consensus, and the density-ratio test." loading="lazy">
+        </a>
+        <figcaption>Figure 1. Overall pipeline and consensus-guided point selection mechanism.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="block comparisons" id="comparisons" aria-labelledby="comparisons-title">
+    <div class="wrap">
+      <h2 id="comparisons-title">Point cloud comparisons</h2>
+      <p class="intro">Drag any point cloud to rotate all methods in its row. Open a scene to compare two methods side by side.</p>
+      <figure class="comparison" id="fig3" aria-labelledby="redwood-title">
+        <div class="figure-head">
+          <h3 id="redwood-title"><span>Figure 3</span>Redwood scans</h3>
+          <div class="controls" id="redwood-controls"><a class="control" href="assets/figure-3.pdf" download="Figure-3-Redwood.pdf" aria-label="Download Figure 3 as a PDF"><svg class="icon"><use href="#download"/></svg><span>PDF</span></a></div>
+        </div>
+        <div class="matrix" id="redwood-grid"></div>
+        <figcaption>Look along the front edge of the tabletop and the gap in its base. On Exe-Chair, inspect the joint between the seat and backrest. On Off-Can, follow the rim around the open mouth.</figcaption>
+      </figure>
+      <figure class="comparison" id="fig4" aria-labelledby="synthetic-title">
+        <div class="figure-head">
+          <h3 id="synthetic-title"><span>Figure 4</span>Synthetic objects</h3>
+          <div class="controls" id="synthetic-controls"><a class="control" href="assets/figure-4.pdf" download="Figure-4-Synthetic.pdf" aria-label="Download Figure 4 as a PDF"><svg class="icon"><use href="#download"/></svg><span>PDF</span></a></div>
+        </div>
+        <div class="matrix" id="synthetic-grid"></div>
+        <figcaption>Nefertiti, Stanford Bunny and Armadillo show how the methods recover different shapes from partial scans.</figcaption>
+      </figure>
+      <p class="view-note">Each row shares a camera, scale and color map. Color encodes 3D position. Every method is shown with its 16,384 evaluation points. Redwood references are multi-view reconstructions. Synthetic references are complete shapes.</p>
+    </div>
+  </section>
+  <section id="results" class="block band" aria-labelledby="results-title">
+    <div class="results-wrap">
+      <h2 id="results-title">Results</h2>
+      <p class="results-lead">Each column reports one object. Scroll horizontally to see all scenes.</p>
+      <div class="table-options">
+        <div class="toggle-group" aria-label="Choose a dataset" role="group">
+          <button type="button" class="dataset-choice" data-dataset="Redwood" aria-pressed="true">Redwood <small>8 scenes</small></button>
+          <button type="button" class="dataset-choice" data-dataset="Synthetic" aria-pressed="false">Synthetic <small>10 scenes</small></button>
+        </div>
+      </div>
+      <div class="table-box">
+        <table id="metrics-table">
+          <caption class="sr-only" aria-live="polite" id="table-name">Redwood object-level scan consistency</caption>
+          <thead id="metric-head"></thead>
+          <tbody id="metric-body"></tbody>
+        </table>
+      </div>
+      <div class="under-table">
+        <span id="metric-note">UCD × 10⁴ / UHD × 10². Lower is better. Bold marks the best score for each object.</span>
+        <a href="assets/metrics.csv" download="point-cloud-metrics.csv"><svg class="icon"><use href="#download"/></svg>All 18 objects (CSV)</a>
+      </div>
+    </div>
+  </section>
+  <section id="code" class="block code-section" aria-labelledby="code-title">
+    <div class="copy">
+      <h2 id="code-title">Code</h2>
+      <p>The source package includes the dual-GMM and consensus implementation, ablation scripts, and the 18-scene surface refinement and evaluation code. Model weights and datasets are distributed separately.</p>
+      <div class="resources code-download">
+        <a href="assets/research-code.zip" download="density-guided-fusion-code.zip"><svg class="icon"><use href="#data"/></svg>Source code <span class="filetype">ZIP</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Density-Guided Fusion for Point Cloud Completion</span>
+  <a href="#top">Back to top <svg class="icon"><use href="#up"/></svg></a>
+</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="modal-head"><h3 id="detail-title"></h3><button type="button" class="round close" aria-label="Close comparison"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="detail-pair" class="detail-pair"></div>
+  <div class="controls" id="detail-controls"></div>
+  <p class="hint">Drag either view to rotate both. Scroll to zoom or double-click to reset.</p>
+</dialog>
+</body>
+</html>
