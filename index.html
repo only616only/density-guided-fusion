@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
   <title>Not Every Generated Point Belongs: Density-Guided Fusion for Point Cloud Completion</title>
-  <meta name="description" content="Interactive point cloud comparisons on Redwood and synthetic objects. Two Gaussian mixture models and agreement across generated shapes guide which points to add to a scan.">
+  <meta name="description" content="Four registered shape hypotheses, a dual-GMM log-density ratio, a sampling-aware observation mask, and cross-hypothesis consensus guide point cloud completion.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="assets/clouds.js"></script>
@@ -40,7 +40,6 @@
       <a href="#method-figure">Method figure</a>
       <a href="#comparisons">Point clouds</a>
       <a href="#results">Results</a>
-      <a href="#code">Code</a>
     </div>
   </nav>
 </header>
@@ -50,7 +49,7 @@
     <p class="authors">Anonymous Authors</p>
     <div class="resources">
       <a href="assets/paper.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#paper"/></svg>Paper <span class="filetype">PDF</span></a>
-      <a href="assets/research-code.zip" download="density-guided-fusion-code.zip"><svg class="icon"><use href="#data"/></svg>Code <span class="filetype">ZIP</span></a>
+      <a href="assets/research-code.zip" download="density-guided-fusion-code.zip"><svg class="icon"><use href="#data"/></svg>Code ZIP</a>
       <a href="assets/metrics.csv" download="point-cloud-metrics.csv"><svg class="icon"><use href="#data"/></svg>Scene-level metrics <span class="filetype">CSV</span></a>
     </div>
     <noscript>Enable JavaScript to view the interactive comparisons. The paper and scene-level metrics are available offline.</noscript>
@@ -58,8 +57,7 @@
   <section class="text-section band" id="abstract" aria-labelledby="abstract-title">
     <div class="copy">
       <h2 id="abstract-title">Abstract</h2>
-      <p>A generated shape can fill a hole in a scan and leave a second surface over an observed region. We decide which points to add by comparing two Gaussian mixture models (GMMs), one fitted to the scan and one to three aligned predictions, at points on a fourth prediction. An adaptive mask protects sparse measurements, and disagreement among the three predictions discounts their pooled density. We rotate the candidate role across all four predictions and use the selected points to guide surface reconstruction.</p>
-      <p>Across eight Redwood scans and ten synthetic objects, our method yields the lowest scan-to-output Chamfer (UCD) and Hausdorff (UHD) distances among five methods on all 18 objects. At equal addition counts, the dual-GMM test improves scan consistency over random draws.</p>
+      <p>Pretrained generative models can complete missing geometry in a partial point cloud, but a generated shape may also place points over surfaces already measured by the sensor. We select generated geometry using four registered hypotheses. At each pass, a dual-GMM log-density ratio compares the scan with three reference hypotheses at points on the fourth. A sampling-aware mask protects sparse measurements, while a cross-hypothesis consensus term discounts locations supported by only a subset of the references. Selected points from all four passes guide a surface reconstruction, whose samples are appended to the original scan. On eight Redwood scans and ten synthetic objects, the resulting clouds have the lowest scan-to-output UCD and UHD among five compared methods on all 18 objects. Mean missing-surface F1 is 38.09% on Redwood and 60.16% on the synthetic set. The latter is close to LaS-Comp (59.79%), which has higher recall (71.20% versus 61.45%). The results show that scan consistency and recovery of unobserved surfaces capture different aspects of completion.</p>
     </div>
   </section>
   <section class="block method-overview" id="method-figure" aria-labelledby="method-figure-title">
@@ -67,9 +65,9 @@
       <h2 id="method-figure-title">Method overview</h2>
       <figure class="method-figure">
         <a href="assets/figure-1.png" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution">
-          <img src="assets/figure-1.png" alt="Figure 1. Overall pipeline and consensus-guided point selection mechanism, including dual-GMM modeling, adaptive observation masking, cross-hypothesis consensus, and the density-ratio test." loading="lazy">
+          <img src="assets/figure-1.png" alt="Figure 1. Four GenPC hypotheses are generated and registered. Each candidate pass uses a dual-GMM density ratio, an adaptive observation mask, and cross-hypothesis consensus. Selected points guide surface reconstruction." loading="lazy">
         </a>
-        <figcaption>Figure 1. Overall pipeline and consensus-guided point selection mechanism.</figcaption>
+        <figcaption>Figure 1. Overview of the proposed method. (A) GenPC generates and registers four hypotheses. Each pass selects points from one hypothesis using the scan and the other three hypotheses, then uses the selected points to guide surface reconstruction. (B) A dual-GMM density ratio is combined with an adaptive observation mask and cross-hypothesis consensus. The plot shows raw and consensus-weighted reference densities along the marked path. Accepted candidate points form the anchors used for reconstruction.</figcaption>
       </figure>
     </div>
   </section>
@@ -99,30 +97,33 @@
   <section id="results" class="block band" aria-labelledby="results-title">
     <div class="results-wrap">
       <h2 id="results-title">Results</h2>
-      <p class="results-lead">Each column reports one object. Scroll horizontally to see all scenes.</p>
-      <div class="table-options">
-        <div class="toggle-group" aria-label="Choose a dataset" role="group">
-          <button type="button" class="dataset-choice" data-dataset="Redwood" aria-pressed="true">Redwood <small>8 scenes</small></button>
-          <button type="button" class="dataset-choice" data-dataset="Synthetic" aria-pressed="false">Synthetic <small>10 scenes</small></button>
-        </div>
-      </div>
-      <div class="table-box">
-        <table id="metrics-table">
-          <caption class="sr-only" aria-live="polite" id="table-name">Redwood object-level scan consistency</caption>
-          <thead id="metric-head"></thead>
-          <tbody id="metric-body"></tbody>
-        </table>
+      <p class="results-lead">Observed-scan consistency on the Redwood scans and synthetic objects, using the same method and scene order as the paper.</p>
+      <div class="results-tables">
+        <section class="metric-dataset" aria-labelledby="redwood-results-title">
+          <h3 id="redwood-results-title">Redwood</h3>
+          <div class="table-box">
+            <table id="redwood-metrics">
+              <caption>Observed-scan consistency on eight Redwood scans. Entries give UCD × 10⁴ / UHD × 10², with lower values indicating closer coverage of the input. Average is computed over scans, and the best unrounded value in each metric is bold. All methods use 16,384 output points.</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="metric-dataset" aria-labelledby="synthetic-results-title">
+          <h3 id="synthetic-results-title">Synthetic</h3>
+          <div class="table-box">
+            <table id="synthetic-metrics">
+              <caption>Observed-scan consistency on ten synthetic objects. Entries give UCD × 10⁴ / UHD × 10². Average is computed over objects, and the best unrounded value in each metric is bold. Bunny denotes Stanford Bunny. All methods use 16,384 output points.</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
       </div>
       <div class="under-table">
-        <span id="metric-note">UCD × 10⁴ / UHD × 10². Lower is better. Bold marks the best score for each object.</span>
+        <span>Lower values indicate closer coverage of the input. Average is computed over scenes. Bold marks the best unrounded value for each metric.</span>
         <a href="assets/metrics.csv" download="point-cloud-metrics.csv"><svg class="icon"><use href="#download"/></svg>All 18 objects (CSV)</a>
       </div>
-    </div>
-  </section>
-  <section id="code" class="block code-section" aria-labelledby="code-title">
-    <div class="copy">
-      <h2 id="code-title">Code</h2>
-      <p>The release contains the dual-GMM and cross-hypothesis consensus core, the Ours and A/C/R ablation drivers, frozen 18-scene replay, PoinTr and ComPC baseline launchers, the TRELLIS/Qwen/GenPC single-scene generation wrapper, surface refinement, and auxiliary analysis code. Model weights, datasets, restored upstream repositories, CUDA build products, and credentials are distributed separately.</p>
     </div>
   </section>
 </main>
