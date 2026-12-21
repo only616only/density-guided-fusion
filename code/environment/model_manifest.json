@@ -1,0 +1,1194 @@
+{
+  "schema_version": 2,
+  "purpose": "External cache inventory. The generation profile selects files used by Vase and Ours, the compc profile selects files audited by the ComPC preparation driver, and inventory selects all upstream files. Records marked archive_only are local backups and are never fetched.",
+  "integrity": "Check bytes and SHA-256 where recorded. git_blob_sha1 is the Git object ID of the file, including the blob header. Archive-only records have no upstream hash.",
+  "repositories": [
+    {
+      "provider": "Hugging Face",
+      "repo_id": "Qwen/Qwen-Image-Edit-2509",
+      "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
+      "total_bytes": 57720466551,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "bytes": 1580,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "b2ef89be59c5792bf037a43d1bb69d922d28e9d8",
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 10273,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "f1c23ba4fd85c8bcc4026eed053e72929656e075",
+          "compc": false
+        },
+        {
+          "name": "model_index.json",
+          "bytes": 516,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "a2e083f28f4f6c958c08f3882c89038b8f6da872",
+          "compc": false
+        },
+        {
+          "name": "processor/added_tokens.json",
+          "bytes": 605,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "482ced4679301bf287ebb310bdd1790eb4514232",
+          "compc": false
+        },
+        {
+          "name": "processor/chat_template.jinja",
+          "bytes": 1017,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "6c226632394ae7474b0d4b13e15793eac2e21ee9",
+          "compc": false
+        },
+        {
+          "name": "processor/merges.txt",
+          "bytes": 1671853,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+          "compc": false
+        },
+        {
+          "name": "processor/preprocessor_config.json",
+          "bytes": 788,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "14a710470a1f4f12724cd5ab906671939e28d1b7",
+          "compc": false
+        },
+        {
+          "name": "processor/special_tokens_map.json",
+          "bytes": 613,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "ac23c0aaa2434523c494330aeb79c58395378103",
+          "compc": false
+        },
+        {
+          "name": "processor/tokenizer.json",
+          "bytes": 11421896,
+          "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "processor/tokenizer_config.json",
+          "bytes": 4727,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "203eb2267a9b927c93a97b67990818164bf3c692",
+          "compc": false
+        },
+        {
+          "name": "processor/video_preprocessor_config.json",
+          "bytes": 904,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "5258b252856504563ff501bbeaf5204ad5d4bc4d",
+          "compc": false
+        },
+        {
+          "name": "processor/vocab.json",
+          "bytes": 2776833,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "compc": false
+        },
+        {
+          "name": "scheduler/scheduler_config.json",
+          "bytes": 485,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "f400c338630cdaa261c6575648f374eba547b9c6",
+          "compc": false
+        },
+        {
+          "name": "text_encoder/config.json",
+          "bytes": 3217,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "c510e027e970537f2aa3af60659184b37bbe539a",
+          "compc": false
+        },
+        {
+          "name": "text_encoder/generation_config.json",
+          "bytes": 244,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "37ec5048df72b99bb8c3e9421d2522e39529fd34",
+          "compc": false
+        },
+        {
+          "name": "text_encoder/model-00001-of-00004.safetensors",
+          "bytes": 4968243304,
+          "sha256": "d725335e4ea2399be706469e4b8807716a8fa64bd03468252e9f7acf2415fee4",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "text_encoder/model-00002-of-00004.safetensors",
+          "bytes": 4991495816,
+          "sha256": "b1830db6908dcc76df3a71492acbcf2b8cac130114cf1f3c2d9edae8de8c6de3",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "text_encoder/model-00003-of-00004.safetensors",
+          "bytes": 4932751040,
+          "sha256": "09c1807c6d00d7cab94f7db39d4c02ebb8537225ccde383861ac48db97945aa6",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "text_encoder/model-00004-of-00004.safetensors",
+          "bytes": 1691924384,
+          "sha256": "5dd068336d14d45ffb43cef374d286cc6ba9d8741b028f90a7d040d847961f4a",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "text_encoder/model.safetensors.index.json",
+          "bytes": 57655,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "92b467639266f4aa72a9b5ab73dbdf5a1f936ee4",
+          "compc": false
+        },
+        {
+          "name": "tokenizer/added_tokens.json",
+          "bytes": 605,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "482ced4679301bf287ebb310bdd1790eb4514232",
+          "compc": false
+        },
+        {
+          "name": "tokenizer/chat_template.jinja",
+          "bytes": 2427,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "28028c056af412405debd878cdda0171e35fa5d1",
+          "compc": false
+        },
+        {
+          "name": "tokenizer/merges.txt",
+          "bytes": 1671853,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+          "compc": false
+        },
+        {
+          "name": "tokenizer/special_tokens_map.json",
+          "bytes": 613,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "ac23c0aaa2434523c494330aeb79c58395378103",
+          "compc": false
+        },
+        {
+          "name": "tokenizer/tokenizer_config.json",
+          "bytes": 4686,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "eaed590d62aaf0ba31e284b66ddcb18222f066c2",
+          "compc": false
+        },
+        {
+          "name": "tokenizer/vocab.json",
+          "bytes": 3383407,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "6bce3a0a3866c4791a74d83d78f6824c3af64ec3",
+          "compc": false
+        },
+        {
+          "name": "transformer/config.json",
+          "bytes": 339,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "00304875dc8c28425c2c60170ab7654cb1d1137b",
+          "compc": false
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model-00001-of-00005.safetensors",
+          "bytes": 9973578592,
+          "sha256": "784a8efc4dcea09ba20b534bbe9e5fae3367d929525031a4bd26c5ddb7eb18e5",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model-00002-of-00005.safetensors",
+          "bytes": 9987326072,
+          "sha256": "86ce21e5e3bdecfbeaa31aa587c03d0d1af6ab05d79c127149e8217f81e0247f",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model-00003-of-00005.safetensors",
+          "bytes": 9987307440,
+          "sha256": "c6a046daa991f3b32c3ae39ff95e6e7220455265fcbbb643e9f556bea8641d02",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model-00004-of-00005.safetensors",
+          "bytes": 9930685712,
+          "sha256": "c28bf871d5db0a6397843eca3987e58ba2c3013d287d5d4a1271d68e158ce7e8",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model-00005-of-00005.safetensors",
+          "bytes": 982130472,
+          "sha256": "dd2844e5cafb03b16bed9556aa29c15396a787e17c38a0eda7f5a1281497c76a",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model.safetensors.index.json",
+          "bytes": 198887,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "2fdb0449e2b2299b77e056c95b1a7caec5a3f438",
+          "compc": false
+        },
+        {
+          "name": "vae/config.json",
+          "bytes": 730,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "ebc479e2fe5a2265f4bcaf1e1073df64a2d4e33e",
+          "compc": false
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 253806966,
+          "sha256": "0c8bc8b758c649abef9ea407b95408389a3b2f610d0d10fcb054fe171d0a8344",
+          "generation": true,
+          "compc": false
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "Hugging Face",
+      "repo_id": "ashawkey/zero123-xl-diffusers",
+      "revision": "10e9e8e75adaa3bf77f5ac9c381419016fed68c7",
+      "total_bytes": 2495692419,
+      "files": [
+        {
+          "name": "model_index.json",
+          "bytes": 562,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "58edfda162fe5a528617456fec821511c4989c86",
+          "compc": true
+        },
+        {
+          "name": ".gitattributes",
+          "bytes": 1519,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 4272,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "8dac5bee55c9ad9e6bfc1d9bc62019a66a0d549a",
+          "compc": false
+        },
+        {
+          "name": "clip_camera_projection/config.json",
+          "bytes": 132,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "ea4db09c58f479f585bd044aa86f310f76c5eb67",
+          "compc": true
+        },
+        {
+          "name": "clip_camera_projection/diffusion_pytorch_model.safetensors",
+          "bytes": 1187512,
+          "sha256": "de49f3ac9d5b93f4ff521dda6c2ad5f9852c7a7f5e865b8dbebad7ec4bc6bf89",
+          "generation": false,
+          "compc": true
+        },
+        {
+          "name": "clip_camera_projection/zero123.py",
+          "bytes": 30628,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "158e31ee4f877c11dda9118b382b2e226bf45e3a",
+          "compc": true
+        },
+        {
+          "name": "unet/config.json",
+          "bytes": 1778,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "c04a7e6aeb65e16de26f5b6b67e893dd4ba0ce70",
+          "compc": true
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.safetensors",
+          "bytes": 1719148344,
+          "sha256": "7b5e327399abc3a6d54e89f16a10b728dfd2162b4fc70258dbf934859ff7520f",
+          "generation": false,
+          "compc": true
+        },
+        {
+          "name": "image_encoder/config.json",
+          "bytes": 585,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "cae8c4190e9bd6969c37c2aa3350948cbb9db191",
+          "compc": true
+        },
+        {
+          "name": "image_encoder/model.safetensors",
+          "bytes": 607980096,
+          "sha256": "0dd0c1777bb75e2e9b7aa29b799b3ee8ebaaaa731e2c471a9ec589f12542cce7",
+          "generation": false,
+          "compc": true
+        },
+        {
+          "name": "feature_extractor/preprocessor_config.json",
+          "bytes": 546,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "73fe891d486cd5deb4e5b41e77e6776d3f51c2bb",
+          "compc": true
+        },
+        {
+          "name": "scheduler/scheduler_config.json",
+          "bytes": 502,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "9c30027604a85c3dd17043ba1e4c2d8561d3d413",
+          "compc": true
+        },
+        {
+          "name": "vae/config.json",
+          "bytes": 601,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "477d9bcd5fe20daba747f9ca3a87edd74d3fea6c",
+          "compc": true
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 167335342,
+          "sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a",
+          "generation": false,
+          "compc": true
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "Hugging Face",
+      "repo_id": "lllyasviel/sd-controlnet-depth",
+      "revision": "35e42a3ea49845b3c76f202f145f257b9fb1b7d4",
+      "total_bytes": 2891025655,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "bytes": 1529,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "a904cfab2788da2a85f7d67aece2e8ddda9b4a15",
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 11472,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "a10dffb33fc93979c91f56f17d6c2dbeda53d054",
+          "compc": false
+        },
+        {
+          "name": "config.json",
+          "bytes": 920,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "a4ea0908bb4ade368f999f711c8a84a755df7338",
+          "compc": true
+        },
+        {
+          "name": "diffusion_pytorch_model.bin",
+          "bytes": 1445254969,
+          "sha256": "ae5c0b459ab737bfc336d2bd364959f5bcdacfbb0a6dcef3e321639d9e03ad7d",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "diffusion_pytorch_model.safetensors",
+          "bytes": 1445157124,
+          "sha256": "4fce65f38e8f034093a37fa7855e5f083c0467774749aa463ad3bdd17e9f462f",
+          "generation": false,
+          "compc": true
+        },
+        {
+          "name": "sd.png",
+          "bytes": 59531,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "2eb3a8567e5278cae0d7a29e65e965d09cba4797",
+          "compc": false
+        },
+        {
+          "name": "images/stormtrooper.png",
+          "bytes": 218025,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "0c99fff4a09b7c0d68a7e99ecc03c11aeb25f8d5",
+          "compc": false
+        },
+        {
+          "name": "images/stormtrooper_depth.png",
+          "bytes": 54145,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "1363a0944bb09c00ac349a1c3bfca77bb7c40a47",
+          "compc": false
+        },
+        {
+          "name": "images/stormtrooper_depth_out.png",
+          "bytes": 267940,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "8b6dd56cc69000781330d4d5148326372d1d8110",
+          "compc": false
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "Hugging Face",
+      "repo_id": "microsoft/TRELLIS-image-large",
+      "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+      "total_bytes": 147592217,
+      "files": [
+        {
+          "name": "ckpts/ss_dec_conv3d_16l8_fp16.json",
+          "bytes": 245,
+          "sha256": "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/ss_dec_conv3d_16l8_fp16.safetensors",
+          "bytes": 147591972,
+          "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a",
+          "generation": true,
+          "compc": false
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "Hugging Face",
+      "repo_id": "microsoft/TRELLIS.2-4B",
+      "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+      "total_bytes": 16237505162,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "bytes": 1519,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 6417,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "b1b0675bfca0ae82856ab3f7770b135d35be902c",
+          "compc": false
+        },
+        {
+          "name": "pipeline.json",
+          "bytes": 4186,
+          "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "texturing_pipeline.json",
+          "bytes": 4968,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "f01be47debdfbb3183e8259e5c31e17d975abdd7",
+          "compc": false
+        },
+        {
+          "name": "pipeline.json.bak",
+          "bytes": 4186,
+          "sha256": null,
+          "generation": false,
+          "archive_only": true,
+          "compc": false
+        },
+        {
+          "name": "pipeline.json.before_local_rmbg",
+          "bytes": 4657,
+          "sha256": null,
+          "generation": false,
+          "archive_only": true,
+          "compc": false
+        },
+        {
+          "name": "pipeline.json.before_local_models",
+          "bytes": 6307,
+          "sha256": null,
+          "generation": false,
+          "archive_only": true,
+          "compc": false
+        },
+        {
+          "name": "texturing_pipeline.json.before_local_models",
+          "bytes": 2965,
+          "sha256": null,
+          "generation": false,
+          "archive_only": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/shape_dec_next_dc_f16c32_fp16.json",
+          "bytes": 678,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "e46164e905de0e68328f5f4b1f128b8dac608d97",
+          "compc": false
+        },
+        {
+          "name": "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors",
+          "bytes": 948490494,
+          "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/shape_enc_next_dc_f16c32_fp16.json",
+          "bytes": 653,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "4f2aed3c7057a7c7155058c9ccdcbd5fb2445e64",
+          "compc": false
+        },
+        {
+          "name": "ckpts/shape_enc_next_dc_f16c32_fp16.safetensors",
+          "bytes": 708797208,
+          "sha256": "f37c5ff5b983b68e9946060000f09bc131f3e84318a2c8b7430a81e4b4636c41",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+          "bytes": 458,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "cfd8d761e89aad595e97ec0cfe4b8469c9053583",
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json",
+          "bytes": 458,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "6e39aacbf7bd43d16d3dad35c95d43c0b17d6a4f",
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.json",
+          "bytes": 458,
+          "sha256": null,
+          "generation": true,
+          "git_blob_sha1": "d949ce887c62645f6a927ee66bba2a0df56e383e",
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.safetensors",
+          "bytes": 2584672728,
+          "sha256": "580401269059a339b8318ab9ced459a13ba63391721c83a6c383198c29e77686",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.json",
+          "bytes": 458,
+          "sha256": "3093796257a62f838d2e5578ac4580ca3b7d88d10b87d348065d3fdfcc4c2077",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.safetensors",
+          "bytes": 2584672728,
+          "sha256": "8371aa1c5d13be79dcd5ddfd2cf3835e902e204dc34427169a1c702828e1a94d",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/ss_flow_img_dit_1_3B_64_bf16.json",
+          "bytes": 467,
+          "sha256": "6cdfb636854f60ffcadd8c49244169cd449f34c5ccdb55b5ff7c04678f9c399e",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/ss_flow_img_dit_1_3B_64_bf16.safetensors",
+          "bytes": 2584426920,
+          "sha256": "ca01377c485bec418076d38ee80166d32dc776d744f2553b835cba1e97a7abf6",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/tex_dec_next_dc_f16c32_fp16.json",
+          "bytes": 705,
+          "sha256": "22074e4ab5b28e2b72d33a3fe61bf416134b89e12d0fc5c729f37da75da0c4d1",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/tex_dec_next_dc_f16c32_fp16.safetensors",
+          "bytes": 948458812,
+          "sha256": "97ea69addea2ecd9312910f5f548234665eef51c088386180b7cd5b258645e3c",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "ckpts/tex_enc_next_dc_f16c32_fp16.json",
+          "bytes": 676,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "8d25691b034a51fc4bbbf8add93acbee46fbff93",
+          "compc": false
+        },
+        {
+          "name": "ckpts/tex_enc_next_dc_f16c32_fp16.safetensors",
+          "bytes": 708797208,
+          "sha256": "dd109f75f84b90fa411554ed6b0e4a87f430841163156fc0ebda2ebdc4752493",
+          "generation": false,
+          "compc": false
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "Hugging Face",
+      "repo_id": "runwayml/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "total_bytes": 47259939649,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "bytes": 1548,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "55d2855c5be698e0572b9f42af95f06bfd5fb002",
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 14461,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "2a5ba19664aab2052c4ea484e737dff9aca1aa69",
+          "compc": false
+        },
+        {
+          "name": "model_index.json",
+          "bytes": 541,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "daf7e2e2dfc64fb437a2b44525667111b00cb9fc",
+          "compc": true
+        },
+        {
+          "name": "v1-5-pruned-emaonly.ckpt",
+          "bytes": 4265380512,
+          "sha256": "cc6cb27103417325ff94f52b7a5d2dde45a7515b25c255d8e396c90014281516",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "v1-5-pruned-emaonly.safetensors",
+          "bytes": 4265146304,
+          "sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "v1-5-pruned.ckpt",
+          "bytes": 7703807346,
+          "sha256": "e1441589a6f3c5a53f5f54d0975a18a7feb7cdf0b0dee276dfc3331ae376a053",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "v1-5-pruned.safetensors",
+          "bytes": 7703324286,
+          "sha256": "1a189f0be69d6106a48548e7626207dddd7042a418dbf372cefd05e0cdba61b6",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "v1-inference.yaml",
+          "bytes": 1873,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "d4effe569e897369918625f9d8be5603a0e6a0d6",
+          "compc": false
+        },
+        {
+          "name": "feature_extractor/preprocessor_config.json",
+          "bytes": 342,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "5294955ff7801083f720b34b55d0f1f51313c5c5",
+          "compc": true
+        },
+        {
+          "name": "safety_checker/config.json",
+          "bytes": 4723,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "5dbd88952e7e521aa665e5052e6db7def3641d03",
+          "compc": false
+        },
+        {
+          "name": "safety_checker/model.fp16.safetensors",
+          "bytes": 608018440,
+          "sha256": "08902f19b1cfebd7c989f152fc0507bef6898c706a91d666509383122324b511",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "safety_checker/model.safetensors",
+          "bytes": 1215981830,
+          "sha256": "9d6a233ff6fd5ccb9f76fd99618d73369c52dd3d8222376384d0e601911089e8",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "safety_checker/pytorch_model.bin",
+          "bytes": 1216061799,
+          "sha256": "193490b58ef62739077262e833bf091c66c29488058681ac25cf7df3d8190974",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "safety_checker/pytorch_model.fp16.bin",
+          "bytes": 608103564,
+          "sha256": "22ba87205445ad5def13e54919b038dcfb7321ec1c3f4b12487d4fba6036125f",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "scheduler/scheduler_config.json",
+          "bytes": 308,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "82d05b0e688d7ea94675678646c427907419346e",
+          "compc": true
+        },
+        {
+          "name": "text_encoder/config.json",
+          "bytes": 617,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "4d3e873ab5086ad989f407abd50fdce66db8d657",
+          "compc": true
+        },
+        {
+          "name": "text_encoder/model.fp16.safetensors",
+          "bytes": 246144864,
+          "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "text_encoder/model.safetensors",
+          "bytes": 492265874,
+          "sha256": "d008943c017f0092921106440254dbbe00b6a285f7883ec8ba160c3faad88334",
+          "generation": false,
+          "compc": true
+        },
+        {
+          "name": "text_encoder/pytorch_model.bin",
+          "bytes": 492305335,
+          "sha256": "770a47a9ffdcfda0b05506a7888ed714d06131d60267e6cf52765d61cf59fd67",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "text_encoder/pytorch_model.fp16.bin",
+          "bytes": 246187076,
+          "sha256": "05eee911f195625deeab86f0b22b115d7d8bc3adbfc1404f03557f7e4e6a8fd7",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "tokenizer/merges.txt",
+          "bytes": 524619,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "76e821f1b6f0a9709293c3b6b51ed90980b3166b",
+          "compc": true
+        },
+        {
+          "name": "tokenizer/special_tokens_map.json",
+          "bytes": 472,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "2c2130b544c0c5a72d5d00da071ba130a9800fb2",
+          "compc": true
+        },
+        {
+          "name": "tokenizer/tokenizer_config.json",
+          "bytes": 806,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "5ba7bf706515bc60487ad0e1816b4929b82542d6",
+          "compc": true
+        },
+        {
+          "name": "tokenizer/vocab.json",
+          "bytes": 1059962,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "469be27c5c010538f845f518c4f5e8574c78f7c8",
+          "compc": true
+        },
+        {
+          "name": "unet/config.json",
+          "bytes": 743,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "1a02ee8abc93e840ffbcb2d68b66ccbcb74b3ab3",
+          "compc": true
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.bin",
+          "bytes": 3438354725,
+          "sha256": "c7da0e21ba7ea50637bee26e81c220844defdf01aafca02b2c42ecdadb813de4",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.fp16.bin",
+          "bytes": 1719327893,
+          "sha256": "30eb3dc47c90e4a55476332b284b2331774c530edbbb83b70cacdd9e7b91af92",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 1719125304,
+          "sha256": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.non_ema.bin",
+          "bytes": 3438366373,
+          "sha256": "42bc8b8f3af32866db3c7bb5bcf591ab04438296c2712246d7a640bde5a5ddc1",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.non_ema.safetensors",
+          "bytes": 3438167536,
+          "sha256": "cd1b6db09a81cb1d39fbd245a89c1e3db9da9fe8eba5e8f9098ea6c4994221d3",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "unet/diffusion_pytorch_model.safetensors",
+          "bytes": 3438167540,
+          "sha256": "19da7aaa4b880e59d56843f1fcb4dd9b599c28a1d9d9af7c1143057c8ffae9f1",
+          "generation": false,
+          "compc": true
+        },
+        {
+          "name": "vae/config.json",
+          "bytes": 547,
+          "sha256": null,
+          "generation": false,
+          "git_blob_sha1": "55d78924fee13e4220f24320127c5f16284e13b9",
+          "compc": true
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.bin",
+          "bytes": 334707217,
+          "sha256": "1b134cded8eb78b184aefb8805b6b572f36fa77b255c483665dda931fa0130c5",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.fp16.bin",
+          "bytes": 167405651,
+          "sha256": "b7643b3e40b9f128eda5fe174fea73c3ef3903562651fb344a79439709c2e503",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 167335342,
+          "sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 334643276,
+          "sha256": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c",
+          "generation": false,
+          "compc": true
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "Hugging Face",
+      "repo_id": "nunchaku-tech/nunchaku-qwen-image-edit-2509",
+      "revision": "e93a5fb77403d02a5a73c7cc8707b292c6ebc659",
+      "total_bytes": 12654443144,
+      "files": [
+        {
+          "name": "svdq-int4_r128-qwen-image-edit-2509-lightningv2.0-8steps.safetensors",
+          "bytes": 12654443144,
+          "sha256": "d0e1f4c67010059e210b7cedb4b967179280e3e040e676292206b0dbb7af1e50",
+          "generation": true,
+          "compc": false
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "ModelScope",
+      "repo_id": "AI-ModelScope/RMBG-2.0",
+      "revision": "master",
+      "mutable_revision": true,
+      "total_bytes": 5369482083,
+      "files": [
+        {
+          "name": "BiRefNet_config.py",
+          "bytes": 298,
+          "sha256": "e7b8c2a74f6cea6a59553d517f71d47f2c1d90e670a13416af17c25fe2f3dc52",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 9398,
+          "sha256": "6d0100accacb396e01f1171bb58d6c5fddb65e97c1e7e7703e351ab54ba0e9d2",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "birefnet.py",
+          "bytes": 91403,
+          "sha256": "e499d75224b8819e985e68fb78b7a8e8c99316840474e74e16b5529f03ca2860",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "collage5.png",
+          "bytes": 4515604,
+          "sha256": "f9f802564aa1e3a7c90762c7e65b77007f081cb179cdd9b42607bad3b1fdaf16",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "config.json",
+          "bytes": 405,
+          "sha256": "c97ea21569daf66b205491a4635147dd3bc42c7c168b89d7d75b53f67ef548ae",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "configuration.json",
+          "bytes": 76,
+          "sha256": "24d5d3bdfaa155afb5922e1ff87b626e3c4ccdb4e26461aa27c4d204280c8003",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "diagram1.png",
+          "bytes": 21269,
+          "sha256": "74afae5fa37eeb45758d26c96293d02fc6a5be353b57d3a00c2b352f28ca22b6",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 884878856,
+          "sha256": "566ed80c3d95f87ada6864d4cbe2290a1c5eb1c7bb0b123e984f60f76b02c3a7",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "onnx/model.onnx",
+          "bytes": 1024331469,
+          "sha256": "5b486f08200f513f460da46dd701db5fbb47d79b4be4b708a19444bcd4e79958",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_bnb4.onnx",
+          "bytes": 355288046,
+          "sha256": "dadc9222fbffa53a348efea52d97475350ecee463a4a46f452e6e6b7b8757d25",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_fp16.onnx",
+          "bytes": 513576499,
+          "sha256": "9dc47db40d113090ba5d7a13d8fcfd9ee4eda510ce92613219b2fe19da4746f6",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_int8.onnx",
+          "bytes": 366087445,
+          "sha256": "f8ee7690d8c5e7fc45d7b4938ac2fe4eab63fdeddd537673cda2d4c6e74809af",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_q4.onnx",
+          "bytes": 367451512,
+          "sha256": "a813e0eab56c982b71254214f41fa860cc7b565a6f2aab55d1f99f41c646ece1",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_q4f16.onnx",
+          "bytes": 233815293,
+          "sha256": "8bfeb5f93220eb19f6747c217b62cf04342840c4e973f55bf64e9762919f446d",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_quantized.onnx",
+          "bytes": 366087549,
+          "sha256": "fcea23951a378f92634834888896cc1eec54655366ae6e949282646ce17c5420",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "onnx/model_uint8.onnx",
+          "bytes": 366087549,
+          "sha256": "fcea23951a378f92634834888896cc1eec54655366ae6e949282646ce17c5420",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "preprocessor_config.json",
+          "bytes": 391,
+          "sha256": "447d9ccb2c4129ab0ca045fc293e7d79dbc45e293ac1e94818d865db77f65a54",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "pytorch_model.bin",
+          "bytes": 885079136,
+          "sha256": "0986c2881028a2d0ef9b638ab06bc4cfe7c529760d451eaa7098ade2592015f2",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "t4.png",
+          "bytes": 2159885,
+          "sha256": "43a9453f567d9bff7fe4481205575bbf302499379047ee6073247315452ba8fb",
+          "generation": false,
+          "compc": false
+        }
+      ],
+      "included": false
+    },
+    {
+      "provider": "ModelScope",
+      "repo_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "revision": "master",
+      "mutable_revision": true,
+      "total_bytes": 1212583235,
+      "files": [
+        {
+          "name": "LICENSE.md",
+          "bytes": 7503,
+          "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "README.md",
+          "bytes": 14520,
+          "sha256": "5395522a8a611d0578b6036f47e60445381ee4b2c7508f0e93d9e4c1e876fa63",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "config.json",
+          "bytes": 745,
+          "sha256": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "configuration.json",
+          "bytes": 74,
+          "sha256": "2e298ee07ca76e112e8cb5524061000871a464b0088d14becb7d0564215a9380",
+          "generation": false,
+          "compc": false
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 1212559808,
+          "sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+          "generation": true,
+          "compc": false
+        },
+        {
+          "name": "preprocessor_config.json",
+          "bytes": 585,
+          "sha256": "960c41d1f3a7778b936365769a2d90550b318a6c0a53a0296957adacfe5e0dd7",
+          "generation": true,
+          "compc": false
+        }
+      ],
+      "included": false
+    }
+  ]
+}

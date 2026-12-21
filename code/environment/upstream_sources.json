@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "source_date": "2026-10-23",
+  "scope": "External projects, CUDA and Python dependencies, and selected generation controls. Project-relative paths refer to the restored tree. Files are selected input SHA-256 values before build-time changes.",
+  "environments": {
+    "trellis2": {
+      "python": "3.10.21",
+      "cuda": "12.4",
+      "runtime": {
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124"
+      },
+      "torch_index": "https://download.pytorch.org/whl/cu124"
+    },
+    "compc": {
+      "python": "3.10.20",
+      "cuda": "11.6",
+      "runtime": {
+        "torch": "1.12.1+cu116",
+        "torchvision": "0.13.1+cu116",
+        "torchaudio": "0.12.1+cu116"
+      },
+      "torch_index": "https://download.pytorch.org/whl/cu116"
+    },
+    "pointr": {
+      "python": "3.10.20",
+      "cuda": "11.6",
+      "runtime": {
+        "torch": "1.12.1+cu116",
+        "torchvision": "0.13.1+cu116",
+        "torchaudio": "0.12.1+cu116"
+      },
+      "torch_index": "https://download.pytorch.org/whl/cu116"
+    }
+  },
+  "archives": {
+    "01_current_sources.tar.gz": {
+      "sha256": "f0f47a38ae56cf57f65b0c2a25dae6c6ecc0e5615c2ac3f4ac537ceadf5b32e0",
+      "restored_under": "."
+    },
+    "02_redwood_current.tar.gz": {
+      "sha256": "4670236901e807d23aad618b8578a55fd87c559b64734844f4c55f7edab9b9cf",
+      "restored_under": "."
+    },
+    "03_synthetic_controls.tar.gz": {
+      "sha256": "df8366b4340f959b0b75a5a3d2b9f2bdb33a277f1f42f3371d7f963ff4fe383f",
+      "restored_under": "."
+    },
+    "07_fresh_pipeline_efficiency.tar.gz": {
+      "sha256": "cb3499f031cddc6b5455747b800b0cb4cc7720f45ad6bf302c2c7d9c0e05f580",
+      "restored_under": "."
+    },
+    "09_custom_extensions_only.tar.gz": {
+      "sha256": "95c5c648dbc22713815bfd9eaeb964cb5d671f99365f35404f770972be175b60",
+      "restored_under": "extension_rescue_09"
+    },
+    "10_custom_extension_sources_tmp.tar.gz": {
+      "sha256": "d98b531306793b4ab10191a45f2db01e0271b9d2ecfe44ebbf93cea8e130e893",
+      "restored_under": "extension_sources"
+    }
+  },
+  "sources": [
+    {
+      "name": "GenPC",
+      "environments": [
+        "trellis2"
+      ],
+      "version": null,
+      "repository": "https://github.com/liannuaa/GenPC",
+      "commit": "bac9e7b59f4fea0eaaa936f24ef60f342f349829",
+      "path": "source/GenPC_official",
+      "subdirectory": null,
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "DepthPrompting.py": "95504779943f85f8c71a4611e65575be1cff2ce753713249b51c1dc5c5e2651b",
+        "tools/qwen_depth.py": "a52ac7aeb2de2ca74cd33624c319d304d25fbbe9c8da3e82a6aab0dfc01ab7ed",
+        "tools/trells_2.py": "e7ce57fe1d53b1ca5b79b6efa7d85e1e50f7218f8c9a05240076820a82eb1627",
+        "reg_xyz.py": "597a3733946527e13658eebca253f042f6b51cf7b8245020f9165aa6b040c4d2",
+        "configs/config.yaml": "1b6e4a4feb78efd6e737cfdc9c4e1ee0306bf6848bab856e71a7cd726589a35d",
+        "loss_functions/Chamfer3D/chamfer3D.cu": "43b801b27cbb678dfb1954cf163d192a15487eebe46bcb6f7e4010f322b12510",
+        "loss_functions/Chamfer3D/chamfer_cuda.cpp": "3beea15d6036df45131f57d106908716ef53abc6a3438205bd613774dd3b61e7"
+      },
+      "kind": "project"
+    },
+    {
+      "name": "ComPC",
+      "environments": [
+        "compc"
+      ],
+      "version": null,
+      "repository": "https://github.com/Tianxinhuang/ComPC",
+      "commit": "53214fff94465797d1cd75a3a0ccc0a4ff1767aa",
+      "path": "source/ComPC_official",
+      "subdirectory": null,
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "complete.py": "d3f2048776aad3e69a100ecbfeb0399ba0809b310f43034e25970ff5eec6d58a",
+        "gs_renderer.py": "aee9f3d927bc4f5885d8648f179d188ed4d7cd83cc29e97ad66c18bb593edea0",
+        "configs/redwood.yaml": "dd1934a8625762d5559c884f56641ceb02c83b8518a64069dd2ed8546a996dbf",
+        "configs/synthetic.yaml": "55c80299b43b158e8a94f60d5146bc3419983002f9b56d7e69b1ac9e9297e3f5"
+      },
+      "kind": "project"
+    },
+    {
+      "name": "PoinTr",
+      "environments": [
+        "pointr"
+      ],
+      "version": null,
+      "repository": "https://github.com/yuxumin/PoinTr",
+      "commit": "4603257ed3db9e7dad349b712e1b2fe0da207015",
+      "path": "source/PoinTr",
+      "subdirectory": null,
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "main.py": "5f5f7ee8cb1a1e79b778615f27b04a77f361ec17acdb4a63fbd800eebef3245a",
+        "models/PoinTr.py": "5688a0f853eeca6ea2b62554ea8f6fa226910b60b2dc76d90d4f48a36c0e0972",
+        "cfgs/ShapeNet55_models/PoinTr.yaml": "abb7cd79b81f711a34b5b3faf8e13d909bead4870c8af78a59f5bf9f39623dbb"
+      },
+      "kind": "project"
+    },
+    {
+      "name": "TRELLIS.2",
+      "environments": [
+        "trellis2"
+      ],
+      "version": null,
+      "repository": "https://github.com/microsoft/TRELLIS.2",
+      "commit": null,
+      "path": "source/ComPC_VD_repro/external/GenPC/models/TRELLIS.2",
+      "subdirectory": null,
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "setup.sh": "76ae48346aa8596be366baf8f3e801ed90bbe352404052f912ce6dd4d9ec5ef6",
+        "trellis2/__init__.py": "6eb340add1370ec95a8c19c36d5e7deb96e5950f1ffd2464e988fd77b813c130",
+        "trellis2/pipelines/trellis2_image_to_3d.py": "e2addfca672354284b23d1541a8f49228d5a727d49220fcb8512cca2cdd38ce9",
+        "o-voxel/setup.py": "7f4d509f1d17dacd8f6a5c867a1c78193b4aa58581c65699d172bc6b2f26326d"
+      },
+      "kind": "project"
+    },
+    {
+      "name": "nvdiffrast",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.4.0",
+      "repository": "https://github.com/NVlabs/nvdiffrast",
+      "commit": "253ac4fcea7de5f396371124af597e6cc957bfae",
+      "path": "extension_sources/tmp/nvdiffrast",
+      "subdirectory": null,
+      "archive": "10_custom_extension_sources_tmp.tar.gz",
+      "files": {
+        "setup.py": "12d02cbc23dc7496f94f62edf0136996303980e3ccd7884f2193d74eecf8091d",
+        "pyproject.toml": "485c87bc1f0d8f58cf2d76f958bd88f646a1a666fa6e2215242be76db700cc66",
+        "nvdiffrast/torch/ops.py": "135f7b64bd8eb7698491b8224cdb737faf7672b558e6c5c841e596401424cabf",
+        "csrc/common/rasterize.cu": "286e85b2a0c59342a22e0f6e53d612418bc5c7f1d2c679255171342f335c690c"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "nvdiffrec_render",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.0.0",
+      "repository": "https://github.com/JeffreyXiang/nvdiffrec",
+      "commit": "b296927cc7fd01c2ac1087c8065c4d7248f72da4",
+      "path": "extension_sources/tmp/nvdiffrec",
+      "subdirectory": null,
+      "archive": "10_custom_extension_sources_tmp.tar.gz",
+      "files": {
+        "setup.py": "62cb14d398e33a64c1fd2e4ad1d837ccb26abb745e7a6bbbc5341fed55441111",
+        "nvdiffrec_render/renderutils/ops.py": "71186851663744f6b13adeaa402a8a45a22b90e7a71f43d4538a1ab4adbf6322",
+        "nvdiffrec_render/renderutils/c_src/torch_bindings.cpp": "7fee9c6841b042bc5e41505d2e992348f1559d41795b2d8cf9ee6ca66ec5b6f7"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "cumesh",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.0.1",
+      "repository": "https://github.com/JeffreyXiang/CuMesh",
+      "commit": "12289e1062f0603f2f0d0771b02e1395d247f26f",
+      "path": "extension_sources/tmp/CuMesh",
+      "subdirectory": null,
+      "archive": "10_custom_extension_sources_tmp.tar.gz",
+      "files": {
+        "setup.py": "55d493b339f0a8b497ea069f8569bb09c817205d9319dbd24d073b538c35fa9e",
+        "pyproject.toml": "a41fcf72474f4dab2700b58efbe7555511e00d4547d496e3004a856bea592e17",
+        "src/cumesh.cu": "a587a4e7bd54b9fe0d404e006ca0f473b813b0befa5ef1e62e89a0902bf71840",
+        "src/ext.cpp": "f9e8cbed65ef20f32f5dbee6fd07fe6282ae76276ebe1aa9d3fd246969109139",
+        "third_party/cubvh/src/bvh.cu": "16460230535b513fba52f32c4bb80e5f072157bb895c36a116e2aeacfaad79b0",
+        "third_party/cubvh/third_party/eigen/Eigen/src/Core/util/Macros.h": "c50969574676306577885a7ff13b611c65aea7285563dced537ecbef56fbbdb8"
+      },
+      "kind": "source",
+      "submodules": {
+        "third_party/cubvh": "ce92267a24ef6ad7d2c8ccbc2ae2c021a6597e70",
+        "third_party/cubvh/third_party/eigen": "e63d9f6ccb7f6f29f31241b87c542f3f0ab3112b"
+      }
+    },
+    {
+      "name": "flex_gemm",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "1.0.0",
+      "repository": "https://github.com/JeffreyXiang/FlexGEMM",
+      "commit": "6dd94a859c26ee8246888502eada3dd8ad85532e",
+      "path": "extension_sources/tmp/FlexGEMM",
+      "subdirectory": null,
+      "archive": "10_custom_extension_sources_tmp.tar.gz",
+      "files": {
+        "setup.py": "9411c37c682d32417d5963b9dec3511ede1c89ef5c6014d54b1d73ea90028b6c",
+        "pyproject.toml": "33bb082fc42516d6fd5fe44de6a5adb9c7190f1c24b1480902e88ce8b0b3d483",
+        "flex_gemm/kernels/cuda/ext.cpp": "87e739555f3e364716c8c062b2a0f201b0f6f23fc7852318e38e7f67043db2c0",
+        "flex_gemm/kernels/cuda/spconv/sparse_neighbor_map.cu": "2dbc5022dae49833fb616dbe874b461dba85bdd43e31aea284bee70cfc5bcbed"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "o_voxel",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.0.1",
+      "repository": "https://github.com/microsoft/TRELLIS.2",
+      "commit": null,
+      "path": "source/ComPC_VD_repro/external/GenPC/models/TRELLIS.2/o-voxel",
+      "subdirectory": "o-voxel",
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "setup.py": "7f4d509f1d17dacd8f6a5c867a1c78193b4aa58581c65699d172bc6b2f26326d",
+        "pyproject.toml": "60b8771b46b53435c5ac5d8bdf43efda5483312d0137ab09fc407e24370d3173",
+        "src/ext.cpp": "376b146822b79c9cf21d6602bfaec0036d62b5a74e2f669a2a32d87274cf1c2f",
+        "src/convert/flexible_dual_grid.cpp": "95ebcdec3818539c52504cd4a89f409287afc51b051086b9092e11fc7308063f",
+        "src/rasterize/rasterize.cu": "5e65d680696e058d64cce5e526d65a630afd46ca720ca1c4008ba0d6af914c94",
+        "third_party/eigen/Eigen/src/Core/util/Macros.h": "0cb8fc98a156047f00e3c0f97141261f48c44efe81ea3fd7dc7bc95265a3b577"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "emd",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.0.0",
+      "repository": null,
+      "commit": null,
+      "path": "extension_rescue_09/source/ComPC_VD_repro/external/GenPC/loss_functions/emd",
+      "subdirectory": null,
+      "archive": "09_custom_extensions_only.tar.gz",
+      "files": {
+        "setup.py": "792c5bc52ace5442ef249f9e45f73751172add94b324c864241be880830875a2",
+        "emd.cpp": "f1621ba1400a173fb5a397c93674dd684f35ede67ae7ecff6cb025a099e65cf7",
+        "emd_cuda.cu": "7d70a0b69bc2e1874c69ca54778a7d3fa3edd2079bb734223456ec4c222d26fa",
+        "emd_module.py": "333cdbe722b7c1edcf629c22218d91849a51f979f0ecddb49f60f56f795e22e5",
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "kind": "source",
+      "equivalent_path": "source/GenPC_official/loss_functions/emd",
+      "equivalent_archive": "01_current_sources.tar.gz"
+    },
+    {
+      "name": "diff_gaussian_rasterization",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.0.0",
+      "repository": null,
+      "commit": null,
+      "path": "extension_rescue_09/source/ComPC_VD_repro/ComPC_VD/diff-gaussian-rasterization",
+      "subdirectory": null,
+      "archive": "09_custom_extensions_only.tar.gz",
+      "files": {
+        "setup.py": "3bc4065d0ba274aca98a68930c8897f56110bd56f17c5d04c4b66c20bdf36e71",
+        "ext.cpp": "102d6ca2a07cf57717e5828c49a7100841cc0147f7373de768070f06bc4909ef",
+        "rasterize_points.cu": "edce67ae3c1f5118a9c8d563e6c829a0f8d44cc0f7dd31b4057cf6d9552935fb",
+        "rasterize_points.h": "297bdafcd8bcdb9801b4c8e0d11ad619313931727e4e36abc027d31a9f2dc00f",
+        "LICENSE.md": "cd5c95b3cfff3acc1bd412420c770f88809331c3db6872df11a970147aa8e81f",
+        "cuda_rasterizer/forward.cu": "fffd046de514c93c0c51df6bd1c1fb1933b73318dac87af164d10dd22b53c3ae",
+        "cuda_rasterizer/backward.cu": "d060625776d24cf27cd056b4a14dc7e1c7fe9a43d7ad16ea4cc611cf1d448242",
+        "cuda_rasterizer/rasterizer_impl.cu": "14dbdbd4dd226eef59e826b415cca6295ef4f86fbee9f05e94c66ab8dda5a2f9",
+        "diff_gaussian_rasterization/__init__.py": "71fa2e02f67fff4027685c701d6d074e83439a11d5e62f43e804c48c55bc9010",
+        "third_party/glm/glm/glm.hpp": "848c66bd5dab1bc1e695299e1bfea4f802d28a84a4f31ab14dad52f11b6dfe98"
+      },
+      "kind": "source",
+      "equivalent_path": "source/ComPC_official/diff-gaussian-rasterization",
+      "equivalent_archive": "01_current_sources.tar.gz",
+      "build_inputs_sha256": "5008fd9732d97f979a0f0169e7db75e90ef86d99e2314d0d715b05952bbc05b4",
+      "build_inputs_count": 443
+    },
+    {
+      "name": "KNN_CUDA",
+      "environments": [
+        "pointr"
+      ],
+      "version": "0.2",
+      "repository": "https://github.com/unique1i/knn_cuda",
+      "commit": null,
+      "path": "source/knn_cuda_unique1i",
+      "subdirectory": null,
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "setup.py": "e0c4e9b3caf3f1412952ae018a445508ad7ff65649a841501435320db4360846",
+        "requirements.txt": "e983c6ad1994cacdae0b796c706984f59202689345e799eb5d47eda2e704fc50",
+        "knn_cuda/__init__.py": "011b3a1bc276583a8c7f8e5e2f84308f595f78ac69ee17eee065e8cea1273e3f",
+        "knn_cuda/version.py": "e446155c30fe3bf23ff6546f1eaf0b2d012c34017135cd7dff52b52b57a42244",
+        "knn_cuda/csrc/cuda/knn.cpp": "5c78d1e58cff4fce0b97b86b14b721466803c951d611f606f03d3d2965348bbc",
+        "knn_cuda/csrc/cuda/knn.cu": "510a86a1a4746d66037d48cc28f9a1553fbfa1ade3a04d03153f7075caf93129"
+      },
+      "kind": "source",
+      "source_url": "https://codeload.github.com/unique1i/knn_cuda/tar.gz/refs/heads/master",
+      "source_archive_sha256": "0673adfe144018f403fba40e9f70d939bc13cc5eac8c484341d99f1d719d5bb2"
+    },
+    {
+      "name": "nunchaku",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "1.0.1+torch2.6",
+      "repository": "https://github.com/Nunchaku-AI/Nunchaku",
+      "commit": null,
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {},
+      "kind": "wheel",
+      "url": "https://hf-mirror.com/nunchaku-ai/nunchaku/resolve/main/nunchaku-1.0.1%2Btorch2.6-cp310-cp310-linux_x86_64.whl",
+      "filename": "nunchaku-1.0.1+torch2.6-cp310-cp310-linux_x86_64.whl",
+      "sha256": "8bcb8384698696e46e8acfcb45fb05c9b6b268f523ff14935776e9e4d91bee64",
+      "hash_origin": "Original environment direct_url wheel hash"
+    },
+    {
+      "name": "flash-attn",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "2.7.3",
+      "repository": "https://github.com/Dao-AILab/flash-attention",
+      "commit": null,
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {},
+      "kind": "wheel",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+      "filename": "flash_attn-2.7.3+cu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+      "sha256": "64ba4ed4a8c4c9b79d8a0959ebe3ffd6f7ea707ae222dbebe6a864237ac0e475",
+      "hash_origin": "Original direct_url"
+    },
+    {
+      "name": "kaolin",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.18.0",
+      "repository": "https://github.com/NVIDIAGameWorks/kaolin",
+      "commit": null,
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {},
+      "kind": "wheel",
+      "url": "https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.6.0_cu124/kaolin-0.18.0-cp310-cp310-linux_x86_64.whl",
+      "filename": "kaolin-0.18.0-cp310-cp310-linux_x86_64.whl",
+      "sha256": "61a47933139d4e74ed0f2cd73f365a0faea7ba43a705beb15f6256179dfb1367",
+      "hash_origin": "Rebuild download"
+    },
+    {
+      "name": "pytorch3d",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.7.9",
+      "repository": "https://github.com/facebookresearch/pytorch3d",
+      "commit": "e73a7e7bfc580d1f9225ad9ff7d2c753c320aabd",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {},
+      "kind": "source"
+    },
+    {
+      "name": "utils3d",
+      "environments": [
+        "trellis2"
+      ],
+      "version": "0.0.2",
+      "repository": "https://github.com/EasternJournalist/utils3d",
+      "commit": "9a4eb15e4021b67b12c460c7057d642626897ec8",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {},
+      "kind": "source"
+    },
+    {
+      "name": "accelerate",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.35.0.dev0",
+      "repository": "https://github.com/huggingface/accelerate",
+      "commit": "4617be37602ba39780de7939fcc8475610614488",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {
+        "setup.py": "2d1199dd4c917d7ba9a751bd685b85675169026b848dfbf68a5af9b8ce990188"
+      },
+      "kind": "source",
+      "source_archive_sha256": "ec75be5bd8033dad6a440822d8517df0642dfd70474acbd9098019219f144535",
+      "source_url": "https://codeload.github.com/huggingface/accelerate/tar.gz/4617be37602ba39780de7939fcc8475610614488",
+      "source_archive": "baseline_python_sources.tar.gz"
+    },
+    {
+      "name": "chamfer_3D",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.0.0",
+      "repository": "https://github.com/AllenXiangX/SnowflakeNet",
+      "commit": "0880ba1e1bf1c135d276aa0044f0acd38c44d94e",
+      "path": null,
+      "subdirectory": "loss_functions/Chamfer3D",
+      "archive": null,
+      "files": {
+        "chamfer3D.cu": "4a832e6711538edd8648dd4c1acd0389be9bbf450fa2f4ee73bb5cc077e7f4f3",
+        "chamfer_cuda.cpp": "038c6c6301416a58532bc6654af7ac115213fbc3a6c9f165159bb37a4a87cb4c",
+        "dist_chamfer_3D.py": "d796438521899e01b17db6a466dbf2a1d38e7e51f369826a98aa107bb7c719ee",
+        "setup.py": "4994b39c442dff8993b86baf9da05ce4b8b4ea61ffd59b9212c88188ce8b103a"
+      },
+      "kind": "source",
+      "source_archive_sha256": "39442965540b0be76eb67028ac5889140dc50064432d00cb443a6ab1d6297fc1",
+      "source_url": "https://codeload.github.com/AllenXiangX/SnowflakeNet/tar.gz/0880ba1e1bf1c135d276aa0044f0acd38c44d94e",
+      "source_archive": "snowflakenet_losses_0880ba1.tar.gz"
+    },
+    {
+      "name": "emd",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.0.0",
+      "repository": "https://github.com/AllenXiangX/SnowflakeNet",
+      "commit": "0880ba1e1bf1c135d276aa0044f0acd38c44d94e",
+      "path": null,
+      "subdirectory": "loss_functions/emd",
+      "archive": null,
+      "files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "emd.cpp": "ca5ff4cbe0d91695ac09726d3d40a32f73e9d259cfd5ef55a075fbb6ed2af3a5",
+        "emd_cuda.cu": "263e4468c638197fa68ba5797e78e632d9643495636cf2eed0f1ad944b3de213",
+        "emd_module.py": "ef60a1568d5cb4435cf0b5b1e10bab0212228babf43a3447eba1801c89f43147",
+        "setup.py": "184e7165f84ec521a988a5431f251cd59a182c287f4c7a4adc24c298a053090b"
+      },
+      "kind": "source",
+      "source_archive_sha256": "39442965540b0be76eb67028ac5889140dc50064432d00cb443a6ab1d6297fc1",
+      "source_url": "https://codeload.github.com/AllenXiangX/SnowflakeNet/tar.gz/0880ba1e1bf1c135d276aa0044f0acd38c44d94e",
+      "source_archive": "snowflakenet_losses_0880ba1.tar.gz"
+    },
+    {
+      "name": "kiui",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.1.11",
+      "repository": "https://github.com/ashawkey/kiuikit",
+      "commit": "fa5a2058fecc1753a44bf87a5371e2b1b7a4ad94",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {
+        "setup.py": "bbb8ebcd77f7504dcc151b24e31e01a626e109230fa051a4e28dc22223df6bd6"
+      },
+      "kind": "source",
+      "source_archive_sha256": "4038de5cf86ffe448fac9855baa8d4c1be0cd8462018e297c8fc19d04866344b",
+      "source_url": "https://codeload.github.com/ashawkey/kiuikit/tar.gz/fa5a2058fecc1753a44bf87a5371e2b1b7a4ad94",
+      "source_archive": "baseline_python_sources.tar.gz"
+    },
+    {
+      "name": "mvdream",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.0.1",
+      "repository": "https://github.com/bytedance/MVDream",
+      "commit": "618f84476c88e04adaf588133be2830142b9956d",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {
+        "setup.py": "2d0f26abe4bc3088abdcb33d1e65286a7417f4d98243f510f3a7aad4fc9a7e17"
+      },
+      "kind": "source",
+      "source_archive_sha256": "92fe86bad6ae954fbc7a24c969cb4415995c9a0942c16b86283c131a708efded",
+      "source_url": "https://codeload.github.com/bytedance/MVDream/tar.gz/618f84476c88e04adaf588133be2830142b9956d",
+      "source_archive": "baseline_python_sources.tar.gz"
+    },
+    {
+      "name": "nvdiffrast",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.3.1",
+      "repository": "https://github.com/NVlabs/nvdiffrast",
+      "commit": "c5caf7bdb8a2448acc491a9faa47753972edd380",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {
+        "setup.py": "aefa3319314f1783889fde4212bdd51422b5bf3186436e16915fd53b40767bec",
+        "nvdiffrast/torch/ops.py": "6fb33e90aa26505ad634af87be2b8cd51dadcfc6e10a547f82619fad4735ba44",
+        "nvdiffrast/common/rasterize.cu": "67d8bc8f6f68890ff08e22e6d190c264cfdcd0e87ede432cbcbe26dbf512713c"
+      },
+      "kind": "source",
+      "source_archive": "nvdiffrast_031_source.tar.gz",
+      "source_archive_sha256": "93c8f9ddc5480c9c01a33f4233c2d63cb08ca28d48b171a3ffe16455bbbfd48c"
+    },
+    {
+      "name": "pointnet2",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "3.0.0",
+      "repository": "https://github.com/erikwijmans/Pointnet2_PyTorch",
+      "commit": "b5ceb6d9ca0467ea34beb81023f96ee82228f626",
+      "path": null,
+      "subdirectory": null,
+      "archive": null,
+      "files": {
+        "setup.py": "721a5831e1187bfda4d5f4a36384d3a7e1deef1c306f263e12846bd79d8722ee",
+        "pointnet2/_version.py": "10f9a05ce7562a4b394bffd9307ecdbbac6901e56b6697f1685cb8a7292ec9e2"
+      },
+      "kind": "source",
+      "source_archive_sha256": "a1e568a4f116eacfa41658077ba9c93efbce547856343857e09d1155211291e8",
+      "source_url": "https://codeload.github.com/erikwijmans/Pointnet2_PyTorch/tar.gz/b5ceb6d9ca0467ea34beb81023f96ee82228f626",
+      "source_archive": "pointnet2_b5ceb6d.tar.gz"
+    },
+    {
+      "name": "simple_knn",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.0.0",
+      "repository": "https://github.com/dreamgaussian/dreamgaussian",
+      "commit": "69a3c7065d580da124dc0bf2e9a21cd3b7973b35",
+      "path": null,
+      "subdirectory": "simple-knn",
+      "archive": null,
+      "files": {
+        "ext.cpp": "73fed2a598c6f51bda77a20f108b4495deed93785f19da5ac5f4330d32f0f1be",
+        "setup.py": "7bdd8713863b446f3b1e3c059cb2db8598e51c8fe7f73937a0097f5c047ae841",
+        "simple_knn.cu": "1b24c6befe58c159d3d44da3c17edfffb37b5ee2bc39e7fd8970e3ab5573cef3",
+        "simple_knn.h": "70bf131948a9af90225ed1c1c1fc6c0cf5164e12eceb781429ee4dafe3a95971",
+        "spatial.cu": "a08d56af7b3918c06591ce2f9ae5933c0d62b41f9c26a9a8cdc5a70d116771d1",
+        "spatial.h": "8b77845eb74106e7a4130af8585b340a4a035425327b97559af250e1de6ae7ee"
+      },
+      "kind": "source",
+      "source_archive": "simple_knn_69a3c70_source.tar.gz",
+      "source_archive_sha256": "156f493c57889d5e00ee1d20ffedfd6018574d56c3a2e4b72b491476ef2e02b7"
+    },
+    {
+      "name": "pointnet2_ops",
+      "environments": [
+        "pointr"
+      ],
+      "version": "3.0.0",
+      "repository": "https://github.com/erikwijmans/Pointnet2_PyTorch",
+      "commit": "b5ceb6d9ca0467ea34beb81023f96ee82228f626",
+      "path": null,
+      "subdirectory": "pointnet2_ops_lib",
+      "archive": null,
+      "files": {
+        "setup.py": "4cca631077dedf998f80a6b3af1c377518325b5cec5ecb12d993030c2ac23f59",
+        "pointnet2_ops/_ext-src/src/bindings.cpp": "542241ad191246365594c3861e93b1e1d625fb0fd1fd95eec113fed98c66d8b5",
+        "pointnet2_ops/_ext-src/src/sampling_gpu.cu": "a1ec92aabdb6e4ab3ad0b982ebb28fa79b1b1fc95e3accbfaa511ef9bc317fe4"
+      },
+      "kind": "source",
+      "source_archive_sha256": "a1e568a4f116eacfa41658077ba9c93efbce547856343857e09d1155211291e8",
+      "source_url": "https://codeload.github.com/erikwijmans/Pointnet2_PyTorch/tar.gz/b5ceb6d9ca0467ea34beb81023f96ee82228f626",
+      "source_archive": "pointnet2_b5ceb6d.tar.gz"
+    },
+    {
+      "name": "chamfer",
+      "environments": [
+        "pointr"
+      ],
+      "version": "2.0.0",
+      "repository": "https://github.com/yuxumin/PoinTr",
+      "commit": "4603257ed3db9e7dad349b712e1b2fe0da207015",
+      "path": "source/PoinTr/extensions/chamfer_dist",
+      "subdirectory": "extensions/chamfer_dist",
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "__init__.py": "b20cd663873758d27ee802c7751702c53f2dd8d181a88f112db2beccd77ce478",
+        "chamfer.cu": "44214537a9135fc7f7691684cc3972b7f1a00e931ea035482744a1eb5211a8bb",
+        "chamfer_cuda.cpp": "abbf40d5f6e30c553bd0e5f1813b0e5f3493c3c2c8a010947e056f088b07efd7",
+        "setup.py": "e212a67b47d05ae9c7eeb239a992954d27c658cde3be2b03681237479120c950",
+        "test.py": "f4e69e8797ec068cf441580967325b7c73adc000699a581d45433640650a3dd8"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "gridding",
+      "environments": [
+        "pointr"
+      ],
+      "version": "2.1.0",
+      "repository": "https://github.com/yuxumin/PoinTr",
+      "commit": "4603257ed3db9e7dad349b712e1b2fe0da207015",
+      "path": "source/PoinTr/extensions/gridding",
+      "subdirectory": "extensions/gridding",
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "__init__.py": "d3d1d1e3b22bc821b32e4df3922bc6ad5bb66a3a80628999fdff8eec72e89f1f",
+        "gridding.cu": "b212515cb41df0b3ccc1638abeb1621c180c557c2b4f91fe03f24e5c32544c77",
+        "gridding_cuda.cpp": "dcfe4ee11a79e3dcd7686b5e36c507f22d0f6e86dc080183140d009fe93ad4d6",
+        "gridding_reverse.cu": "5b3ecbd3c9e48d169876788bb431ace9fa64505148da5458fe6ed8321cc3087b",
+        "setup.py": "cf616e3d118a906a85fbf7bb01216f84b61a8b857c40e99673a2d4877bf879e4",
+        "test.py": "893332aa39b1e6e5f7b74ae282b5933589f3bb572c89a50dbcb0725207fc91e8"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "gridding_distance",
+      "environments": [
+        "pointr"
+      ],
+      "version": "1.0.0",
+      "repository": "https://github.com/yuxumin/PoinTr",
+      "commit": "4603257ed3db9e7dad349b712e1b2fe0da207015",
+      "path": "source/PoinTr/extensions/gridding_loss",
+      "subdirectory": "extensions/gridding_loss",
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "__init__.py": "b6b77fb7dbc38624e00dca39532f012382f317076654c21ab66dc3dbe4d65341",
+        "gridding_distance.cu": "925176fa9aefb40e7fac411e5b3c480658e7c982b115c92ec7fb223840accdd8",
+        "gridding_distance_cuda.cpp": "9a90f2a6c74945a1001836fd66003190eefbfb2125ce0ef8a011ef0d609e4efa",
+        "setup.py": "6afae708c89f5bdd0818e867e131540c4019ae0fbe27fcdb81ace4ce18b87a42"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "cubic_feature_sampling",
+      "environments": [
+        "pointr"
+      ],
+      "version": "1.1.0",
+      "repository": "https://github.com/yuxumin/PoinTr",
+      "commit": "4603257ed3db9e7dad349b712e1b2fe0da207015",
+      "path": "source/PoinTr/extensions/cubic_feature_sampling",
+      "subdirectory": "extensions/cubic_feature_sampling",
+      "archive": "01_current_sources.tar.gz",
+      "files": {
+        "__init__.py": "3bf4dd52c6b992a24428b58fcd35bf9da2064862d0afb41c6b46d83976a3670b",
+        "cubic_feature_sampling.cu": "9cd56c76098e18c15e30f202d7ccfea39490c858c63bb46979143f2a6988fa04",
+        "cubic_feature_sampling_cuda.cpp": "bb1f455b5f76a48dd04fed7824da5929954ac89a13828cf6855ebecf1fb2c1b7",
+        "setup.py": "1b5e606345317c9d0b1f8499d27f5b8ebdb6c8ae60508f0f1690f931048fefab",
+        "test.py": "4de4bf531d3fd8ef8822358b3e57a85f0240c2e9a80fefd7d4d86bbd98f1f75c"
+      },
+      "kind": "source"
+    },
+    {
+      "name": "huggingface-hub",
+      "environments": [
+        "compc",
+        "pointr"
+      ],
+      "version": "0.25.2",
+      "repository": "https://github.com/huggingface/huggingface_hub",
+      "commit": null,
+      "path": null,
+      "subdirectory": null,
+      "archive": "autodl_finish_v2.tar.gz",
+      "files": {},
+      "kind": "compatibility_wheel",
+      "url": "https://pypi.org/project/huggingface-hub/0.25.2/",
+      "filename": "huggingface_hub-0.25.2-py3-none-any.whl",
+      "sha256": "1897caf88ce7f97fe0110603d8f66ac264e3ba6accdf30cd66cc0fed5282ad25",
+      "hash_origin": "Wheel included in recovered finish bundle; verified by bundle_manifest.json",
+      "recorded_plan_version": "0.36.2",
+      "reason": "diffusers 0.21.4 imports cached_download; the 0.36.2 plan version removed it"
+    }
+  ],
+  "controls": [
+    {
+      "name": "Fresh",
+      "path": "runs/GENPC_LSG_FRESH_OFFICIAL_E2E_20261012_V1_CONTROL",
+      "archive": "07_fresh_pipeline_efficiency.tar.gz",
+      "genpc_checkout_commit": "bac9e7b59f4fea0eaaa936f24ef60f342f349829",
+      "files": {
+        "run_strict.py": "f547726bb402a9879aba0a0fcdb196aeabd57eb64b11a465500b975706d99f5c",
+        "audit.json": "b880d54cceaacead5d7099d7cfefc6e7da46386d12f774258271412ca26cd73f",
+        "official_checkout/DepthPrompting.py": "95504779943f85f8c71a4611e65575be1cff2ce753713249b51c1dc5c5e2651b",
+        "official_checkout/tools/qwen_depth.py": "a52ac7aeb2de2ca74cd33624c319d304d25fbbe9c8da3e82a6aab0dfc01ab7ed",
+        "official_checkout/tools/trells_2.py": "e7ce57fe1d53b1ca5b79b6efa7d85e1e50f7218f8c9a05240076820a82eb1627"
+      }
+    },
+    {
+      "name": "Redwood",
+      "path": "runs/GENPC_LSG_SAME_INPUT_PILOT_06127_20261012_V1_CONTROL",
+      "archive": "02_redwood_current.tar.gz",
+      "genpc_checkout_commit": "bac9e7b59f4fea0eaaa936f24ef60f342f349829",
+      "files": {
+        "run_strict.py": "7c27804a6e69d3b46be2bc060f8c32197f6e671815d8a09b5a908ebd09fb9ccc",
+        "audit.json": "dee96889a0df28832a354b879c91efb4141dea9d79ca39f0cd28d877415506df",
+        "official_checkout/DepthPrompting.py": "95504779943f85f8c71a4611e65575be1cff2ce753713249b51c1dc5c5e2651b",
+        "official_checkout/tools/qwen_depth.py": "a52ac7aeb2de2ca74cd33624c319d304d25fbbe9c8da3e82a6aab0dfc01ab7ed",
+        "official_checkout/tools/trells_2.py": "e7ce57fe1d53b1ca5b79b6efa7d85e1e50f7218f8c9a05240076820a82eb1627"
+      }
+    },
+    {
+      "name": "Synthetic",
+      "path": "runs/GENPC_LSG_SYNTHETIC_20261012_V1_CONTROL",
+      "archive": "03_synthetic_controls.tar.gz",
+      "genpc_checkout_commit": "bac9e7b59f4fea0eaaa936f24ef60f342f349829",
+      "files": {
+        "run_strict.py": "392ef17e95706475060cf92ade11a8808581b67e5328fd9786ec7a3d8d338b8d",
+        "audit.json": "d3e4f0f4b0b6a6dd806a4b1eb725307740539a9630b3f7b35b0c5b0f9a31e2bc",
+        "pipeline_impl.py": "f547726bb402a9879aba0a0fcdb196aeabd57eb64b11a465500b975706d99f5c",
+        "run_synthetic_pose_prompt_paired_batch.py": "41699b7d09eeabe4d92aecdb6a416bec0e9571484f7966f88abb8fe4a966f6d8",
+        "rerun_three_pose_prompt_seed47.py": "b0fadfe75de90d5053ab6adac6bd03241f966fce6c9ec5b20dfe090b36bf1040",
+        "rerun_bunny_sculpture_prompt_seed47.py": "591e59eb355fe75b00fce160784df712a23b9b29fd5e95824d2b9bca76b33a03",
+        "run_ogre_prompt_control.py": "b2e7390f8ea92181faedda24f4eb6ba1cfb05ef48fe0de8b89ca9bbffa92dad0",
+        "run_ogre_new_image_registration.py": "1847330ca0f6ca76d90fc8281fa9adcce423c2a5d941b781414cc8edc7104a1b",
+        "run_ogre_new_reference_gate.py": "e973c5750a47cfd80bd3633a37efa83a78c7960e578c28a8cd79650661949c3d",
+        "official_checkout/DepthPrompting.py": "95504779943f85f8c71a4611e65575be1cff2ce753713249b51c1dc5c5e2651b",
+        "official_checkout/tools/qwen_depth.py": "a52ac7aeb2de2ca74cd33624c319d304d25fbbe9c8da3e82a6aab0dfc01ab7ed",
+        "official_checkout/tools/trells_2.py": "e7ce57fe1d53b1ca5b79b6efa7d85e1e50f7218f8c9a05240076820a82eb1627"
+      }
+    }
+  ],
+  "source_archives": {
+    "baseline_python_sources.tar.gz": {
+      "sha256": "02e06151b4e9724fe73f49b5c62338e2a10d02d7d651591ada67b55e08418789",
+      "hash_origin": "Calculated from the recovery package present in this workspace"
+    },
+    "simple_knn_69a3c70_source.tar.gz": {
+      "sha256": "156f493c57889d5e00ee1d20ffedfd6018574d56c3a2e4b72b491476ef2e02b7",
+      "hash_origin": "Calculated from the recovery package present in this workspace"
+    },
+    "pointnet2_b5ceb6d.tar.gz": {
+      "sha256": "a1e568a4f116eacfa41658077ba9c93efbce547856343857e09d1155211291e8",
+      "hash_origin": "Calculated from the recovery package present in this workspace"
+    },
+    "nvdiffrast_031_source.tar.gz": {
+      "sha256": "93c8f9ddc5480c9c01a33f4233c2d63cb08ca28d48b171a3ffe16455bbbfd48c",
+      "hash_origin": "Calculated from the recovery package present in this workspace"
+    },
+    "snowflakenet_losses_0880ba1.tar.gz": {
+      "sha256": "fa449c6d1a2c89dc97171163724973e784ea3a2fd39757b8f92bcc6594a87fe6",
+      "hash_origin": "Calculated from the recovery package present in this workspace"
+    }
+  }
+}

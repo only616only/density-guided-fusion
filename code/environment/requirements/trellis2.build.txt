@@ -1,0 +1,5 @@
+# Compiler helpers captured in pip list.
+ninja==1.13.0
+pybind11==3.1.0
+setuptools==83.0.0
+wheel==0.47.0

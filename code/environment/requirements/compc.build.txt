@@ -1,0 +1,7 @@
+# Compiler helpers captured in pip list.
+cmake==3.29.2
+ninja==1.11.1.1
+pybind11==3.0.2
+pybind11-global==3.0.2
+setuptools==80.10.2
+wheel==0.47.0
