@@ -1,5 +1,0 @@
-numpy>=1.26
-scipy>=1.12
-plyfile>=1.0
-fpsample==1.0.2
-Pillow>=10
