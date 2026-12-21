@@ -1,0 +1,8 @@
+# The full generation pipeline uses the restored environment manifests in environment/.
+# These lines describe the minimum Python-side interfaces used by the public wrappers.
+torch==2.6.0
+numpy>=1.26
+scipy>=1.12
+open3d>=0.18
+huggingface_hub>=0.25
+modelscope>=1.20

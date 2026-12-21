@@ -1,0 +1,40 @@
+# Python 3.10. setup_env.sh installs the CUDA stack and source extensions first.
+numpy==1.26.4
+scipy==1.15.3
+open3d==0.19.0
+trimesh==4.11.5
+plyfile==1.1.2
+pillow==11.3.0
+easydict==1.13
+tqdm==4.67.1
+fvcore==0.1.5.post20221221
+yacs==0.1.8
+transformers==4.55.2
+tokenizers==0.21.4
+huggingface-hub==0.34.4
+safetensors==0.6.2
+iopath==0.1.10
+spconv-cu121==2.3.8
+cumm-cu121==0.7.11
+kaolin==0.18.0
+
+# trellis.pipelines imports the image pipeline even for text-conditioned inference.
+rembg==2.0.67
+onnxruntime==1.22.1
+scikit-image==0.25.2
+scikit-learn==1.7.1
+numba==0.61.2
+# OpenCV 4.12 requires NumPy >=2 on Python 3.10. Keep the official NumPy 1.26.4.
+opencv-python-headless==4.11.0.86
+
+# The official Gaussian representation imports utils3d during mesh package loading.
+utils3d @ https://codeload.github.com/EasternJournalist/utils3d/tar.gz/9a4eb15e4021b67b12c460c7057d642626897ec8
+
+# torch 2.4.0+cu121, torchvision 0.19.0+cu121, xformers 0.0.27.post2,
+# PyTorch3D commit 75ebeeaea0908c5527e7b1e305fbc7681382db47
+# use separate installation steps in setup_env.sh to preserve CUDA compatibility.
+# Mesh-only inference imports neither trellis_utils nor renderer/postprocessing helpers.
+# Renderer helper import chain is trellis_utils -> trellis.utils.render_utils ->
+# trellis.renderers.MeshRenderer -> mesh_renderer -> nvdiffrast.torch.
+# trellis_utils also imports postprocessing_utils, which imports nvdiffrast.torch,
+# xatlas, pyvista, pymeshfix and igraph at module scope.

@@ -1,0 +1,2 @@
+# Backward-compatible alias for the frozen replay environment.
+-r requirements-replay.txt

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Density-Guided Fusion, please cite the accompanying paper."
+title: "Density-Guided Fusion for Point Cloud Completion"
+type: software
+version: "1.0.0"
+date-released: 2026-12-20
+url: "https://only616only.github.io/density-guided-fusion/"
+repository-code: "https://github.com/only616only/density-guided-fusion"
+authors:
+  - name: "Anonymous Authors"
+abstract: "Source code and experiment drivers for density-guided point cloud completion with dual-GMM selection and cross-hypothesis consensus."
+keywords:
+  - point cloud completion
+  - point selection
+  - Gaussian mixture model
+  - 3D vision
+license: MIT
